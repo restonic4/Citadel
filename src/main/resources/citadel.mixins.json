@@ -1,13 +1,28 @@
 {
-	"required": true,
-	"package": "com.restonic4.citadel.mixin",
-	"compatibilityLevel": "JAVA_25",
-	"mixins": [
-	],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": true,
+  "package": "com.restonic4.citadel.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BulkSectionAccessMixin",
+    "ChunkMapMixin",
+    "ChunkStatusTasksMixin",
+    "ChunkTrackerMixin",
+    "DistanceManagerMixin",
+    "LevelLightEngineMixin",
+    "PersistentEntitySectionManagerMixin",
+    "SerializableChunkDataMixin",
+    "ServerChunkCacheMixin",
+    "ServerLevelMixin",
+    "TicketStorageMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+    "ClientChunkCacheMixin",
+    "SectionOcclusionGraphMixin"
+  ]
 }
