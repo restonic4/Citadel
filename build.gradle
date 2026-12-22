@@ -17,7 +17,24 @@ loom {
 
 	runs {
 		client {
+			name "Minecraft Client 1"
+			runDir "run/client1"
 			programArgs "--username", "restonic4"
+		}
+
+		client2 {
+			client()
+			name "Minecraft Client 2"
+			runDir "run/client2"
+			programArgs "--username", "UnknownData"
+			ideConfigGenerated true
+		}
+
+		server {
+			server()
+			name "Minecraft Server"
+			runDir "run/server"
+			ideConfigGenerated true
 		}
 	}
 }

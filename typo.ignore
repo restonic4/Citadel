@@ -1,0 +1,7 @@
+EXTEND .gitignore
+
+gradle/wrapper/
+gradlew
+gradlew.bat
+.gitattributes
+src/main/resources/citadel.accesswidener
