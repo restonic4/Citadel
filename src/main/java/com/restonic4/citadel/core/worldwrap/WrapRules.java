@@ -15,12 +15,14 @@ public final class WrapRules {
 
 	public static final int DEFAULT_SIZE_CHUNKS = 797267;
 
-	public static final ResourceKey<Level> OVERWORLD_N12 = ResourceKey.create(Registries.DIMENSION, Citadel.id("overworld_n12"));
+	public static final ResourceKey<Level> OVERWORLD_N16 = ResourceKey.create(Registries.DIMENSION, Citadel.id("overworld_n16"));
+	public static final ResourceKey<Level> OVERWORLD_N32 = ResourceKey.create(Registries.DIMENSION, Citadel.id("overworld_n32"));
 
 	private static final Map<ResourceKey<Level>, Integer> SIZES = Map.of(
 		Level.NETHER, 0,
 		Level.END, 0,
-		OVERWORLD_N12, 12
+		OVERWORLD_N16, 16,
+		OVERWORLD_N32, 32
 	);
 
 	public static int sizeChunks(ResourceKey<Level> dimension) {
