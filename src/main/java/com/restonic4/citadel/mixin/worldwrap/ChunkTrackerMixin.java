@@ -3,10 +3,10 @@ package com.restonic4.citadel.mixin.worldwrap;
 import com.restonic4.citadel.core.worldwrap.WorldWrap;
 import com.restonic4.citadel.core.worldwrap.WrapAware;
 import net.minecraft.server.level.ChunkTracker;
-import net.minecraft.world.level.ChunkPos;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 /** Chunk level propagation looks neighbors up by canonical chunk. */
 @Mixin(ChunkTracker.class)
@@ -18,16 +18,16 @@ public class ChunkTrackerMixin implements WrapAware {
     }
 
     /** The neighbors of a seam chunk are aliases, packs the canonical neighbor so its level is found. */
-    @Redirect(method = "checkNeighborsAfterUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"))
-    private long citadel$wrapCheckNeighborsAfterUpdate(int x, int z) {
+    @WrapOperation(method = "checkNeighborsAfterUpdate", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"))
+    private long citadel$wrapCheckNeighborsAfterUpdate(int x, int z, Operation<Long> original) {
         WorldWrap wrap = WorldWrap.of(this);
-        return ChunkPos.pack(wrap.chunk(x), wrap.chunk(z));
+        return original.call(wrap.chunk(x), wrap.chunk(z));
     }
 
     /** Same as {@code citadel$wrapCheckNeighborsAfterUpdate}, for the level computation. */
-    @Redirect(method = "getComputedLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"))
-    private long citadel$wrapGetComputedLevel(int x, int z) {
+    @WrapOperation(method = "getComputedLevel", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/ChunkPos;pack(II)J"))
+    private long citadel$wrapGetComputedLevel(int x, int z, Operation<Long> original) {
         WorldWrap wrap = WorldWrap.of(this);
-        return ChunkPos.pack(wrap.chunk(x), wrap.chunk(z));
+        return original.call(wrap.chunk(x), wrap.chunk(z));
     }
 }

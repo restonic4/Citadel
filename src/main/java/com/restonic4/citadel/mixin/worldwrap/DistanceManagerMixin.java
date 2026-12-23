@@ -3,6 +3,7 @@ package com.restonic4.citadel.mixin.worldwrap;
 import com.restonic4.citadel.core.worldwrap.WorldWrap;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.restonic4.citadel.core.worldwrap.WrapAware;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.DistanceManager;
@@ -14,7 +15,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 /** Chunk tickets and ticking ranges use the canonical chunk. */
 @Mixin(DistanceManager.class)
@@ -36,15 +36,15 @@ public abstract class DistanceManagerMixin implements WrapAware {
     }
 
     /** A player's ticket source is the canonical chunk of their section. */
-    @Redirect(method = "addPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/SectionPos;chunk()Lnet/minecraft/world/level/ChunkPos;"))
-    private ChunkPos citadel$wrapAddPlayer(SectionPos instance) {
-        return this.citadel$wrap.chunk(instance.chunk());
+    @WrapOperation(method = "addPlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/SectionPos;chunk()Lnet/minecraft/world/level/ChunkPos;"))
+    private ChunkPos citadel$wrapAddPlayer(SectionPos instance, Operation<ChunkPos> original) {
+        return this.citadel$wrap.chunk(original.call(instance));
     }
 
     /** Counterpart of {@code citadel$wrapAddPlayer}. */
-    @Redirect(method = "removePlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/SectionPos;chunk()Lnet/minecraft/world/level/ChunkPos;"))
-    private ChunkPos citadel$wrapRemovePlayer(SectionPos instance) {
-        return this.citadel$wrap.chunk(instance.chunk());
+    @WrapOperation(method = "removePlayer", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/SectionPos;chunk()Lnet/minecraft/world/level/ChunkPos;"))
+    private ChunkPos citadel$wrapRemovePlayer(SectionPos instance, Operation<ChunkPos> original) {
+        return this.citadel$wrap.chunk(original.call(instance));
     }
 
     /** Entity ticking range lookup folds the chunk key. */

@@ -2,11 +2,11 @@ package com.restonic4.citadel.mixin.worldwrap;
 
 import com.restonic4.citadel.core.worldwrap.WorldWrap;
 import com.restonic4.citadel.core.worldwrap.WrapAware;
-import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.SectionTracker;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
 
 /** Section level propagation looks neighbors up by canonical section. */
 @Mixin(SectionTracker.class)
@@ -18,12 +18,12 @@ public abstract class SectionTrackerMixin implements WrapAware {
     }
 
     /** The neighbors of a seam section are aliases, keeps the canonical neighbor so its level is found. */
-    @Redirect(
+    @WrapOperation(
             method = {"checkNeighborsAfterUpdate", "getComputedLevel"},
             at = @At(value = "INVOKE", target = "Lnet/minecraft/core/SectionPos;offset(JIII)J"),
             require = 2
     )
-    private long citadel$canonicalNeighbour(long sectionNode, int stepX, int stepY, int stepZ) {
-        return WorldWrap.of(this).section(SectionPos.offset(sectionNode, stepX, stepY, stepZ));
+    private long citadel$canonicalNeighbour(long sectionNode, int stepX, int stepY, int stepZ, Operation<Long> original) {
+        return WorldWrap.of(this).section(original.call(sectionNode, stepX, stepY, stepZ));
     }
 }
