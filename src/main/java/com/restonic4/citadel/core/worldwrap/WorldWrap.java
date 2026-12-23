@@ -34,8 +34,8 @@ public final class WorldWrap {
 
 	public static WorldWrap ofSize(int sizeChunks) {
 		if (sizeChunks == 0) return OFF;
-		if (sizeChunks < 0 || sizeChunks > WrapRules.MAX_SIZE_CHUNKS) {
-			throw new IllegalArgumentException("Wrap size out of range: " + sizeChunks);
+		if (sizeChunks < WrapRules.MIN_SIZE_CHUNKS || sizeChunks > WrapRules.MAX_SIZE_CHUNKS) {
+			throw new IllegalArgumentException("Wrap size must be 0 or " + WrapRules.MIN_SIZE_CHUNKS + ".." + WrapRules.MAX_SIZE_CHUNKS + " chunks: " + sizeChunks);
 		}
 		return BY_SIZE.computeIfAbsent(sizeChunks, WorldWrap::new);
 	}

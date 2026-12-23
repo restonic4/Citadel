@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.restonic4.citadel.core.worldwrap.WrapAware;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import it.unimi.dsi.fastutil.longs.LongSet;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.server.level.ChunkHolder;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ChunkTrackingView;
@@ -14,7 +15,11 @@ import net.minecraft.server.level.GenerationChunkHolder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -32,7 +37,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(ChunkMap.class)
 public class ChunkMapMixin implements WrapAware {
-    @Shadow @Final ServerLevel level;
+    @Shadow @Final private ServerLevel level;
 
     @Override
     public WorldWrap citadel$wrap() {
@@ -52,6 +57,18 @@ public class ChunkMapMixin implements WrapAware {
     )
     private void citadel$bindDistanceManager(CallbackInfo ci) {
         ((WrapAware) ((ChunkMap) (Object) this).getDistanceManager()).citadel$bindWrap(WorldWrap.of(this.level));
+    }
+
+    /** The random state is what blends the terrain across the seam, so it needs this level's wrap. */
+    @WrapOperation(
+            method = "<init>",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/RandomState;createForGenerator(Lnet/minecraft/core/HolderGetter;JLnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/world/level/LevelHeightAccessor;)Lnet/minecraft/world/level/levelgen/RandomState;"),
+            require = 1
+    )
+    private RandomState citadel$bindRandomState(HolderGetter<NormalNoise> noises, long seed, ChunkGenerator generator, LevelHeightAccessor heightAccessor, Operation<RandomState> original) {
+        RandomState state = original.call(noises, seed, generator, heightAccessor);
+        ((WrapAware) (Object) state).citadel$bindWrap(WorldWrap.of(this.level));
+        return state;
     }
 
     /** Schedules the load of the canonical chunk for an alias position. */
