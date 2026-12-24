@@ -1,4 +1,4 @@
-package com.restonic4.citadel.core.worldwrap;
+package com.restonic4.citadel.core.worldwrap.wrapping;
 
 /**
  * The client's chunk view center jumps by whole worlds when the server folds the player. This is

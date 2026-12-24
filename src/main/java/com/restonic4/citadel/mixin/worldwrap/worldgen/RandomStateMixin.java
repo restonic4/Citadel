@@ -1,9 +1,9 @@
 package com.restonic4.citadel.mixin.worldwrap.worldgen;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
-import com.restonic4.citadel.core.worldwrap.FoldedRandomFactory;
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
-import com.restonic4.citadel.core.worldwrap.WrapAware;
+import com.restonic4.citadel.core.worldwrap.worldgen.FoldedRandomFactory;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.WrapAware;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import net.minecraft.world.level.levelgen.RandomState;
 import org.spongepowered.asm.mixin.Mixin;

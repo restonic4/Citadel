@@ -2,8 +2,8 @@ package com.restonic4.citadel.mixin.worldwrap.worldgen;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
-import com.restonic4.citadel.core.worldwrap.WrapRules;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.worldgen.WorldgenRules;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.resources.ResourceKey;
@@ -26,7 +26,7 @@ import java.util.function.Predicate;
 /**
  * A structure is built from coordinates in the stored world, so one that crosses the seam would have half of
  * its pieces outside every chunk, and its terrain adaptation would stop at the seam. A structure that
- * would reach the seam, or come within {@link WrapRules#STRUCTURE_MARGIN_BLOCKS} of it, is not generated.
+ * would reach the seam, or come within {@link WorldgenRules#STRUCTURE_MARGIN_BLOCKS} of it, is not generated.
  */
 @Mixin(Structure.class)
 public class StructureMixin {
@@ -53,7 +53,7 @@ public class StructureMixin {
         WorldWrap wrap = WorldWrap.forDimension(dimension);
         if (start == null || !wrap.enabled()) return start;
 
-        BoundingBox box = start.getBoundingBox().inflatedBy(WrapRules.STRUCTURE_MARGIN_BLOCKS);
+        BoundingBox box = start.getBoundingBox().inflatedBy(WorldgenRules.STRUCTURE_MARGIN_BLOCKS);
         int size = (int) wrap.blockSize();
         boolean insideWorld = box.minX() >= 0 && box.minZ() >= 0 && box.maxX() < size && box.maxZ() < size;
         return insideWorld ? start : null;

@@ -3,7 +3,7 @@ package com.restonic4.citadel.mixin.worldwrap.wrapping;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.restonic4.citadel.core.worldwrap.ClientWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.ClientWrap;
 import net.minecraft.client.renderer.entity.GuardianRenderer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

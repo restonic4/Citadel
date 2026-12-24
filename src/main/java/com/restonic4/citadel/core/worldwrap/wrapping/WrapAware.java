@@ -1,4 +1,4 @@
-package com.restonic4.citadel.core.worldwrap;
+package com.restonic4.citadel.core.worldwrap.wrapping;
 
 /**
  * Something that knows which wrap applies to it. Levels derive it from their dimension. Classes

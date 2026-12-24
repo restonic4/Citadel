@@ -3,10 +3,11 @@ package com.restonic4.citadel.mixin.worldwrap.worldgen;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.restonic4.citadel.core.worldwrap.FoldedRandomFactory;
-import com.restonic4.citadel.core.worldwrap.SeamWeights;
-import com.restonic4.citadel.core.worldwrap.SurfaceNoiseBlend;
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.worldgen.FoldedRandomFactory;
+import com.restonic4.citadel.core.worldwrap.worldgen.SeamWeights;
+import com.restonic4.citadel.core.worldwrap.worldgen.SurfaceNoiseBlend;
+import com.restonic4.citadel.core.worldwrap.worldgen.WorldgenRules;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -57,7 +58,7 @@ public class SurfaceExtensionsMixin {
             @Local(argsOnly = true, name = "blockZ") int blockZ
     ) {
         WorldWrap wrap = WorldWrap.of(this.citadel$state);
-        if (!wrap.enabled()) return original.call(noise, a, b, c);
+        if (!WorldgenRules.blends(wrap)) return original.call(noise, a, b, c);
 
         SeamWeights weights = this.citadel$weights.computeIfAbsent(this.citadel$key(noise), key -> new SeamWeights(wrap, this.noiseRandom.fromHashOf("citadel_seam_" + key)));
         return SurfaceNoiseBlend.readNoise(weights, blockX, blockZ, a, b, c, (x, y, z) -> original.call(noise, x, y, z));

@@ -1,6 +1,6 @@
 package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
-import com.restonic4.citadel.core.worldwrap.CanonicalPosition;
+import com.restonic4.citadel.core.worldwrap.wrapping.CanonicalPosition;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.spongepowered.asm.mixin.Final;

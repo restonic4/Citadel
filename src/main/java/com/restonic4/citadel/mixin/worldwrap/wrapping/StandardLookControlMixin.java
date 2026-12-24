@@ -1,7 +1,7 @@
 package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
-import com.restonic4.citadel.core.worldwrap.WantedPositionAlias;
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.WantedPositionAlias;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
 import net.minecraft.world.entity.ai.control.StandardLookControl;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

@@ -1,6 +1,6 @@
 package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.chunk.BulkSectionAccess;

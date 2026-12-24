@@ -1,10 +1,10 @@
 package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
-import com.restonic4.citadel.core.worldwrap.ViewFrame;
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.ViewFrame;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.restonic4.citadel.core.worldwrap.WrapAware;
+import com.restonic4.citadel.core.worldwrap.wrapping.WrapAware;
 import net.minecraft.client.multiplayer.ClientChunkCache;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.level.ChunkPos;

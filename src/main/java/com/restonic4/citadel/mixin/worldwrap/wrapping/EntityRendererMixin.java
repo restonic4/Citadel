@@ -1,6 +1,6 @@
 package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.world.entity.Entity;

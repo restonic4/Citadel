@@ -1,5 +1,6 @@
-package com.restonic4.citadel.core.worldwrap;
+package com.restonic4.citadel.core.worldwrap.worldgen;
 
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
 import com.restonic4.citadel.Citadel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.densityfunction.DensityBuffer;
@@ -39,7 +40,7 @@ public final class SeamBlendSampler implements DensitySampler {
 	 */
 	public static DensitySampler ofLeaf(DensitySampler sampler, DensityFunction.CompileContext context, String key) {
 		WorldWrap wrap = WorldWrap.of(context);
-		if (!wrap.enabled()) return sampler;
+		if (!WorldgenRules.blends(wrap)) return sampler;
 		return new SeamBlendSampler(sampler, wrap, context.createRandom(Citadel.id("seam/" + Integer.toHexString(key.hashCode()))));
 	}
 

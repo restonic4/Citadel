@@ -1,4 +1,4 @@
-package com.restonic4.citadel.core.worldwrap;
+package com.restonic4.citadel.core.worldwrap.wrapping;
 
 import net.minecraft.world.entity.Entity;
 

@@ -2,8 +2,8 @@ package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.restonic4.citadel.core.worldwrap.BrainOwner;
-import com.restonic4.citadel.core.worldwrap.MemoryFrame;
+import com.restonic4.citadel.core.worldwrap.wrapping.BrainOwner;
+import com.restonic4.citadel.core.worldwrap.wrapping.MemoryFrame;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;

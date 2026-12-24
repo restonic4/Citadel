@@ -1,5 +1,6 @@
-package com.restonic4.citadel.core.worldwrap;
+package com.restonic4.citadel.core.worldwrap.worldgen;
 
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.synth.PerlinNoise;
 
@@ -11,10 +12,10 @@ import net.minecraft.world.level.levelgen.synth.PerlinNoise;
  */
 public final class SeamWeights {
 	/** Where the weights of the two copies are not yet shifted, half of it on each side of the seam. */
-	private static final int BAND = WrapRules.BLEND_BAND_CHUNKS * 16;
+	private static final int BAND = WorldgenRules.BLEND_BAND_CHUNKS * 16;
 	/** The farthest the shifted weights can reach from the seam. */
-	private static final int EXTENT = WrapRules.BLEND_EXTENT_BLOCKS;
-	private static final float WIGGLE_RATIO = (float) WrapRules.BLEND_WIGGLE_BLOCKS / BAND;
+	private static final int EXTENT = WorldgenRules.BLEND_EXTENT_BLOCKS;
+	private static final float WIGGLE_RATIO = (float) WorldgenRules.BLEND_WIGGLE_BLOCKS / BAND;
 
 	/** The shift noise is mixed across the seam with straight weights over this distance. */
 	private static final int FIELD_BAND = 64;

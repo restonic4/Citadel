@@ -2,7 +2,7 @@ package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.restonic4.citadel.core.worldwrap.Waypoints;
+import com.restonic4.citadel.core.worldwrap.wrapping.Waypoints;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.ChunkPos;
 import org.spongepowered.asm.mixin.Mixin;

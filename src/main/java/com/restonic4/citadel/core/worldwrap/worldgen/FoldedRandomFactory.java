@@ -1,5 +1,6 @@
-package com.restonic4.citadel.core.worldwrap;
+package com.restonic4.citadel.core.worldwrap.worldgen;
 
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;

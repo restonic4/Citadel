@@ -1,6 +1,6 @@
 package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
-import com.restonic4.citadel.core.worldwrap.AliasGrid;
+import com.restonic4.citadel.core.worldwrap.wrapping.AliasGrid;
 import net.minecraft.client.RotatingSectionStorage;
 import net.minecraft.client.SectionUpdateTracker;
 import net.minecraft.core.SectionPos;

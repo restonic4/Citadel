@@ -2,8 +2,8 @@ package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
-import com.restonic4.citadel.core.worldwrap.WrapAware;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.WrapAware;
 import it.unimi.dsi.fastutil.longs.Long2ByteMap;
 import net.minecraft.world.level.chunk.LightChunkGetter;
 import net.minecraft.world.level.lighting.LayerLightSectionStorage;

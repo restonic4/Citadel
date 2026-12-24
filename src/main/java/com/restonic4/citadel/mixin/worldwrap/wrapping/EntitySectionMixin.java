@@ -2,8 +2,8 @@ package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
-import com.restonic4.citadel.core.worldwrap.WrapAware;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.WrapAware;
 import net.minecraft.world.level.entity.EntitySection;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;

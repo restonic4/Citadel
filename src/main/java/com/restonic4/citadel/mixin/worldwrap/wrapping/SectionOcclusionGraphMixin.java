@@ -1,6 +1,6 @@
 package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
-import com.restonic4.citadel.core.worldwrap.ClientWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.ClientWrap;
 import net.minecraft.client.renderer.SectionOcclusionGraph;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

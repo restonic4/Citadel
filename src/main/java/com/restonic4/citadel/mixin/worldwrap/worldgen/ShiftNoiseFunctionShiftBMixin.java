@@ -2,7 +2,7 @@ package com.restonic4.citadel.mixin.worldwrap.worldgen;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.restonic4.citadel.core.worldwrap.SeamBlendSampler;
+import com.restonic4.citadel.core.worldwrap.worldgen.SeamBlendSampler;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.DensitySampler;

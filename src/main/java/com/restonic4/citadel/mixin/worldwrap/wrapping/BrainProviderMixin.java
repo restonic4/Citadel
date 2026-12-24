@@ -2,7 +2,7 @@ package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.restonic4.citadel.core.worldwrap.BrainOwner;
+import com.restonic4.citadel.core.worldwrap.wrapping.BrainOwner;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.Brain;
 import org.spongepowered.asm.mixin.Mixin;

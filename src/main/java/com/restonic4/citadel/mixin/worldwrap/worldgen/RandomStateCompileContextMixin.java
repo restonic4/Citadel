@@ -1,7 +1,7 @@
 package com.restonic4.citadel.mixin.worldwrap.worldgen;
 
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
-import com.restonic4.citadel.core.worldwrap.WrapAware;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.WrapAware;
 import net.minecraft.world.level.levelgen.RandomState;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

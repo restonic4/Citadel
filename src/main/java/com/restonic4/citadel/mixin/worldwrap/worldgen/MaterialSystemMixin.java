@@ -3,10 +3,11 @@ package com.restonic4.citadel.mixin.worldwrap.worldgen;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.restonic4.citadel.core.worldwrap.FoldedRandomFactory;
-import com.restonic4.citadel.core.worldwrap.SeamWeights;
-import com.restonic4.citadel.core.worldwrap.SurfaceNoiseBlend;
-import com.restonic4.citadel.core.worldwrap.WorldWrap;
+import com.restonic4.citadel.core.worldwrap.worldgen.FoldedRandomFactory;
+import com.restonic4.citadel.core.worldwrap.worldgen.SeamWeights;
+import com.restonic4.citadel.core.worldwrap.worldgen.SurfaceNoiseBlend;
+import com.restonic4.citadel.core.worldwrap.worldgen.WorldgenRules;
+import com.restonic4.citadel.core.worldwrap.wrapping.WorldWrap;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.PositionalRandomFactory;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -87,7 +88,7 @@ public class MaterialSystemMixin {
     @Unique
     private float citadel$blend(Noise noise, double a, double b, double c, Operation<Float> original, int blockX, int blockZ) {
         WorldWrap wrap = WorldWrap.of(this.citadel$state);
-        if (!wrap.enabled()) return original.call(noise, a, b, c);
+        if (!WorldgenRules.blends(wrap)) return original.call(noise, a, b, c);
 
         String name = noise == this.surfaceNoise ? "surface" : noise == this.surfaceSecondaryNoise ? "surface_secondary" : noise == this.clayBandsOffsetNoise ? "clay_bands" : "other";
         SeamWeights weights = this.citadel$weights.computeIfAbsent(name, key -> new SeamWeights(wrap, this.noiseRandom.fromHashOf("citadel_seam_" + key)));

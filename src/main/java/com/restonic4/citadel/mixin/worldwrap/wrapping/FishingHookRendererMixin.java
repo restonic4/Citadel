@@ -2,7 +2,7 @@ package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.restonic4.citadel.core.worldwrap.ClientWrap;
+import com.restonic4.citadel.core.worldwrap.wrapping.ClientWrap;
 import net.minecraft.client.renderer.entity.FishingHookRenderer;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;

@@ -2,7 +2,7 @@ package com.restonic4.citadel.mixin.worldwrap.wrapping;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.restonic4.citadel.core.worldwrap.PoiRecordView;
+import com.restonic4.citadel.core.worldwrap.wrapping.PoiRecordView;
 import net.minecraft.world.entity.ai.village.poi.PoiRecord;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;

@@ -1,4 +1,4 @@
-package com.restonic4.citadel.core.worldwrap;
+package com.restonic4.citadel.core.worldwrap.worldgen;
 
 /**
  * Noises that are read directly by block position (icebergs, badlands pillars, the surface layers) instead of through the
