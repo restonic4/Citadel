@@ -85,6 +85,7 @@
     "worldwrap.wrapping.BlockStatePredictionHandlerMixin",
     "worldwrap.wrapping.ClientWaypointPitchMixin",
     "worldwrap.wrapping.ClientWaypointYawMixin",
+    "worldwrap.debug.DebugRendererMixin",
     "worldwrap.wrapping.DrawableGizmoPrimitivesMixin",
     "worldwrap.wrapping.EntityHitboxDebugRendererMixin",
     "worldwrap.wrapping.FishingHookRendererMixin",

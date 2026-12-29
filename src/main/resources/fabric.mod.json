@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"com.restonic4.citadel.Citadel"
+		],
+		"client": [
+			"com.restonic4.citadel.client.CitadelClient"
 		]
 	},
 	"mixins": [
