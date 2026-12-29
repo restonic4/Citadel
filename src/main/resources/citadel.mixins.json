@@ -66,6 +66,8 @@
     "worldwrap.worldgen.MaterialSystemMixin",
     "worldwrap.worldgen.StructureMixin",
     "worldwrap.worldgen.ChunkMapMixin",
+    "worldwrap.worldgen.NoiseSpawnFinderMixin",
+    "worldwrap.worldgen.MinecraftServerMixin",
     "worldwrap.wrapping.StaticCache2DMixin",
     "worldwrap.wrapping.ThrownTridentMixin",
     "worldwrap.wrapping.StandardLookControlMixin",

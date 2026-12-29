@@ -58,6 +58,8 @@ public final class WorldWrap {
 	public int sizeChunks() { return this.sizeChunks; }
 	public double blockSize() { return this.sizeBlocks; }
 
+	public int centerChunk() { return this.sizeChunks / 2; }
+
 	public int chunk(int chunkCoordinate) {
 		if (!enabled()) return chunkCoordinate;
 		return Math.floorMod(chunkCoordinate, this.sizeChunks);
