@@ -2,6 +2,7 @@ package com.restonic4.citadel;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.restonic4.citadel.core.worldwrap.wrapping.WrapSettings;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.Identifier;
@@ -18,6 +19,8 @@ public class Citadel implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		WrapSettings.register();
+
 		intro();
 	}
 

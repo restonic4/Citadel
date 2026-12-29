@@ -1,6 +1,7 @@
 package com.restonic4.citadel.core.worldwrap.wrapping;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.SectionPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
@@ -34,14 +35,14 @@ public final class WorldWrap {
 
 	public static WorldWrap ofSize(int sizeChunks) {
 		if (sizeChunks == 0) return OFF;
-		if (sizeChunks < 0 || sizeChunks > WrapRules.MAX_SIZE_CHUNKS) {
+		if (sizeChunks < 0 || sizeChunks > WrapSettings.MAX_SIZE_CHUNKS) {
 			throw new IllegalArgumentException("Wrap size out of range: " + sizeChunks);
 		}
 		return BY_SIZE.computeIfAbsent(sizeChunks, WorldWrap::new);
 	}
 
-	public static WorldWrap forDimension(ResourceKey<Level> dimension) {
-		return ofSize(WrapRules.sizeChunks(dimension));
+	public static WorldWrap forDimension(ResourceKey<Level> dimension, HolderGetter.Provider registries) {
+		return ofSize(WrapSettings.sizeChunks(dimension, registries));
 	}
 
 	/** The wrap of anything that is, or sits inside, a level. OFF for anything else. */

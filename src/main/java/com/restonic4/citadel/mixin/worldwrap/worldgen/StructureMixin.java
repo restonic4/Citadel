@@ -50,7 +50,7 @@ public class StructureMixin {
             Operation<StructureStart> original
     ) {
         StructureStart start = original.call(selected, dimension, registryAccess, chunkGenerator, biomeSource, climateSampler, randomState, structureTemplateManager, seed, sourceChunkPos, heightAccessor, validBiome);
-        WorldWrap wrap = WorldWrap.forDimension(dimension);
+        WorldWrap wrap = WorldWrap.forDimension(dimension, registryAccess);
         if (start == null || !wrap.enabled()) return start;
 
         BoundingBox box = start.getBoundingBox().inflatedBy(WorldgenRules.STRUCTURE_MARGIN_BLOCKS);
